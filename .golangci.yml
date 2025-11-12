@@ -1,0 +1,53 @@
+version: "2"
+
+run:
+  go: "1.25"
+  timeout: 5m
+  concurrency: 4
+  tests: true
+
+formatters:
+  # Enable specific formatter.
+  # Default: [] (uses standard Go formatting)
+  # https://golangci-lint.run/docs/formatters/configuration
+  enable:
+    - gci
+    - gofmt
+    - gofumpt
+    - goimports
+    - swaggo
+  settings:
+    gci:
+      sections:
+        - standard
+        - default
+        - blank
+        - dot
+
+linters:
+  disable:
+    - revive
+    - depguard
+    - bodyclose
+    - dupl
+  enable:
+    - dogsled
+    - dupl
+    - errcheck
+    - gochecknoinits
+    - goconst
+    - gocritic
+    - gocyclo
+    - goprintffuncname
+    - gosec
+    - govet
+    - ineffassign
+    - misspell
+    - nakedret
+    - noctx
+    - nolintlint
+    - staticcheck
+    - unconvert
+    - unparam
+    - unused
+    - whitespace

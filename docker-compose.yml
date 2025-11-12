@@ -1,0 +1,10 @@
+version: '3.8'
+services:
+  go-shorten-url:
+    build:
+      context: ..
+      dockerfile: ./internal/docker/Dockerfile
+    ports:
+      - "3000:3000"
+volumes:
+  dbdata6:

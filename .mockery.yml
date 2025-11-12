@@ -1,0 +1,15 @@
+all: false
+force-file-write: true
+formatter: goimports
+log-level: info
+
+pkgname: 'mocks'
+dir: '{{.InterfaceDir}}/mocks'
+filename: '{{.InterfaceName}}.go'
+structname: '{{.InterfaceName}}'
+
+packages:
+  github.com/hieunguyendinhquoc98/go-shorten-url:
+    config:
+      all: true
+      recursive: true
