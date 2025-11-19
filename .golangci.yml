@@ -21,6 +21,7 @@ formatters:
       sections:
         - standard
         - default
+        - prefix(github.com/hieunguyendinhquoc98)
         - blank
         - dot
 
