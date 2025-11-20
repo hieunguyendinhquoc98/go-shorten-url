@@ -1,9 +1,25 @@
 package entity
 
-import "time"
+import (
+	"fmt"
+	"github.com/hieunguyendinhquoc98/go-shorten-url/config"
+	"time"
+)
 
 type Link struct {
-	ID          string
-	OriginalURL string
-	CreatedAt   time.Time
+	ID        string
+	URL       string
+	CreatedAt time.Time
+}
+
+func (l Link) GetID() string {
+	return l.ID
+}
+
+func (l Link) GetURL() string {
+	return l.URL
+}
+
+func (l Link) GetShortURL() string {
+	return fmt.Sprintf("%s%s", config.Values.BaseURL, l.GetID())
 }

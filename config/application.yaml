@@ -1,1 +1,8 @@
 server_address: :3000
+log_level: debug
+database_url:
+redis:
+  host:
+  port:
+  password:
+secret_key:

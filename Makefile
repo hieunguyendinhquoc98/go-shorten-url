@@ -10,6 +10,7 @@ DOCKER_RUN_GO = docker run \
 	golang:$(GO_VERSION)
 
 CMD_PATH = app
+MIGRATE_PATH = cmd/migrate/main.go
 
 install:
 	go install github.com/vektra/mockery/v3@latest
@@ -45,16 +46,12 @@ coverage:
 	go test -coverprofile=coverage.out -covermode=atomic ./...  && go tool cover -html=coverage.out
 
 lint: fmt
-	golangci-lint run
-
-lint-fix: fmt
 	golangci-lint run --fix
 
 build:
 	CGO_ENABLED=0 go build $(GO_BUILD_FLAGS) -o build/apis cmd/$(CMD_PATH)/*.go
 
 mockery:
-	$(info -- Running mocking interface)
 	mockery
 
 pre-commit: winos test coverage it-test lint swag
@@ -67,3 +64,6 @@ swag: swag-fmt
 
 docker-up:
 	docker-compose -f docker-compose.yml up --build -d
+
+migrate:
+	go run $(MIGRATE_PATH) --project shortener --up true

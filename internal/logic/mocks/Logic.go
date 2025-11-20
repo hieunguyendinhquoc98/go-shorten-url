@@ -5,6 +5,9 @@
 package mocks
 
 import (
+	"context"
+
+	"github.com/hieunguyendinhquoc98/go-shorten-url/internal/controller/http/v1/models"
 	mock "github.com/stretchr/testify/mock"
 )
 
@@ -36,25 +39,27 @@ func (_m *Logic) EXPECT() *Logic_Expecter {
 }
 
 // Decode provides a mock function for the type Logic
-func (_mock *Logic) Decode(s string) (string, error) {
-	ret := _mock.Called(s)
+func (_mock *Logic) Decode(context1 context.Context, decodeRequest *models.DecodeRequest) (*models.DecodeResponse, error) {
+	ret := _mock.Called(context1, decodeRequest)
 
 	if len(ret) == 0 {
 		panic("no return value specified for Decode")
 	}
 
-	var r0 string
+	var r0 *models.DecodeResponse
 	var r1 error
-	if returnFunc, ok := ret.Get(0).(func(string) (string, error)); ok {
-		return returnFunc(s)
+	if returnFunc, ok := ret.Get(0).(func(context.Context, *models.DecodeRequest) (*models.DecodeResponse, error)); ok {
+		return returnFunc(context1, decodeRequest)
 	}
-	if returnFunc, ok := ret.Get(0).(func(string) string); ok {
-		r0 = returnFunc(s)
+	if returnFunc, ok := ret.Get(0).(func(context.Context, *models.DecodeRequest) *models.DecodeResponse); ok {
+		r0 = returnFunc(context1, decodeRequest)
 	} else {
-		r0 = ret.Get(0).(string)
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*models.DecodeResponse)
+		}
 	}
-	if returnFunc, ok := ret.Get(1).(func(string) error); ok {
-		r1 = returnFunc(s)
+	if returnFunc, ok := ret.Get(1).(func(context.Context, *models.DecodeRequest) error); ok {
+		r1 = returnFunc(context1, decodeRequest)
 	} else {
 		r1 = ret.Error(1)
 	}
@@ -67,54 +72,62 @@ type Logic_Decode_Call struct {
 }
 
 // Decode is a helper method to define mock.On call
-//   - s string
-func (_e *Logic_Expecter) Decode(s interface{}) *Logic_Decode_Call {
-	return &Logic_Decode_Call{Call: _e.mock.On("Decode", s)}
+//   - context1 context.Context
+//   - decodeRequest *models.DecodeRequest
+func (_e *Logic_Expecter) Decode(context1 interface{}, decodeRequest interface{}) *Logic_Decode_Call {
+	return &Logic_Decode_Call{Call: _e.mock.On("Decode", context1, decodeRequest)}
 }
 
-func (_c *Logic_Decode_Call) Run(run func(s string)) *Logic_Decode_Call {
+func (_c *Logic_Decode_Call) Run(run func(context1 context.Context, decodeRequest *models.DecodeRequest)) *Logic_Decode_Call {
 	_c.Call.Run(func(args mock.Arguments) {
-		var arg0 string
+		var arg0 context.Context
 		if args[0] != nil {
-			arg0 = args[0].(string)
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 *models.DecodeRequest
+		if args[1] != nil {
+			arg1 = args[1].(*models.DecodeRequest)
 		}
 		run(
 			arg0,
+			arg1,
 		)
 	})
 	return _c
 }
 
-func (_c *Logic_Decode_Call) Return(s1 string, err error) *Logic_Decode_Call {
-	_c.Call.Return(s1, err)
+func (_c *Logic_Decode_Call) Return(decodeResponse *models.DecodeResponse, err error) *Logic_Decode_Call {
+	_c.Call.Return(decodeResponse, err)
 	return _c
 }
 
-func (_c *Logic_Decode_Call) RunAndReturn(run func(s string) (string, error)) *Logic_Decode_Call {
+func (_c *Logic_Decode_Call) RunAndReturn(run func(context1 context.Context, decodeRequest *models.DecodeRequest) (*models.DecodeResponse, error)) *Logic_Decode_Call {
 	_c.Call.Return(run)
 	return _c
 }
 
 // Encode provides a mock function for the type Logic
-func (_mock *Logic) Encode(s string) (string, error) {
-	ret := _mock.Called(s)
+func (_mock *Logic) Encode(context1 context.Context, encodeRequest *models.EncodeRequest) (*models.EncodeResponse, error) {
+	ret := _mock.Called(context1, encodeRequest)
 
 	if len(ret) == 0 {
 		panic("no return value specified for Encode")
 	}
 
-	var r0 string
+	var r0 *models.EncodeResponse
 	var r1 error
-	if returnFunc, ok := ret.Get(0).(func(string) (string, error)); ok {
-		return returnFunc(s)
+	if returnFunc, ok := ret.Get(0).(func(context.Context, *models.EncodeRequest) (*models.EncodeResponse, error)); ok {
+		return returnFunc(context1, encodeRequest)
 	}
-	if returnFunc, ok := ret.Get(0).(func(string) string); ok {
-		r0 = returnFunc(s)
+	if returnFunc, ok := ret.Get(0).(func(context.Context, *models.EncodeRequest) *models.EncodeResponse); ok {
+		r0 = returnFunc(context1, encodeRequest)
 	} else {
-		r0 = ret.Get(0).(string)
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*models.EncodeResponse)
+		}
 	}
-	if returnFunc, ok := ret.Get(1).(func(string) error); ok {
-		r1 = returnFunc(s)
+	if returnFunc, ok := ret.Get(1).(func(context.Context, *models.EncodeRequest) error); ok {
+		r1 = returnFunc(context1, encodeRequest)
 	} else {
 		r1 = ret.Error(1)
 	}
@@ -127,30 +140,36 @@ type Logic_Encode_Call struct {
 }
 
 // Encode is a helper method to define mock.On call
-//   - s string
-func (_e *Logic_Expecter) Encode(s interface{}) *Logic_Encode_Call {
-	return &Logic_Encode_Call{Call: _e.mock.On("Encode", s)}
+//   - context1 context.Context
+//   - encodeRequest *models.EncodeRequest
+func (_e *Logic_Expecter) Encode(context1 interface{}, encodeRequest interface{}) *Logic_Encode_Call {
+	return &Logic_Encode_Call{Call: _e.mock.On("Encode", context1, encodeRequest)}
 }
 
-func (_c *Logic_Encode_Call) Run(run func(s string)) *Logic_Encode_Call {
+func (_c *Logic_Encode_Call) Run(run func(context1 context.Context, encodeRequest *models.EncodeRequest)) *Logic_Encode_Call {
 	_c.Call.Run(func(args mock.Arguments) {
-		var arg0 string
+		var arg0 context.Context
 		if args[0] != nil {
-			arg0 = args[0].(string)
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 *models.EncodeRequest
+		if args[1] != nil {
+			arg1 = args[1].(*models.EncodeRequest)
 		}
 		run(
 			arg0,
+			arg1,
 		)
 	})
 	return _c
 }
 
-func (_c *Logic_Encode_Call) Return(s1 string, err error) *Logic_Encode_Call {
-	_c.Call.Return(s1, err)
+func (_c *Logic_Encode_Call) Return(encodeResponse *models.EncodeResponse, err error) *Logic_Encode_Call {
+	_c.Call.Return(encodeResponse, err)
 	return _c
 }
 
-func (_c *Logic_Encode_Call) RunAndReturn(run func(s string) (string, error)) *Logic_Encode_Call {
+func (_c *Logic_Encode_Call) RunAndReturn(run func(context1 context.Context, encodeRequest *models.EncodeRequest) (*models.EncodeResponse, error)) *Logic_Encode_Call {
 	_c.Call.Return(run)
 	return _c
 }

@@ -9,9 +9,7 @@ import (
 	"gopkg.in/yaml.v3"
 )
 
-var (
-	NewDecoder = yaml.NewDecoder
-)
+var NewDecoder = yaml.NewDecoder
 
 func NewYaml(path string) Configure {
 	return &yamlConfigure{path}

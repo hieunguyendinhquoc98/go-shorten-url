@@ -95,12 +95,12 @@ func (_c *LinkRepo_Create_Call) RunAndReturn(run func(context1 context.Context, 
 	return _c
 }
 
-// GetByID provides a mock function for the type LinkRepo
-func (_mock *LinkRepo) GetByID(context1 context.Context, s string) (*entity.Link, error) {
+// GetByIDOrURL provides a mock function for the type LinkRepo
+func (_mock *LinkRepo) GetByIDOrURL(context1 context.Context, s string) (*entity.Link, error) {
 	ret := _mock.Called(context1, s)
 
 	if len(ret) == 0 {
-		panic("no return value specified for GetByID")
+		panic("no return value specified for GetByIDOrURL")
 	}
 
 	var r0 *entity.Link
@@ -123,19 +123,19 @@ func (_mock *LinkRepo) GetByID(context1 context.Context, s string) (*entity.Link
 	return r0, r1
 }
 
-// LinkRepo_GetByID_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetByID'
-type LinkRepo_GetByID_Call struct {
+// LinkRepo_GetByIDOrURL_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetByIDOrURL'
+type LinkRepo_GetByIDOrURL_Call struct {
 	*mock.Call
 }
 
-// GetByID is a helper method to define mock.On call
+// GetByIDOrURL is a helper method to define mock.On call
 //   - context1 context.Context
 //   - s string
-func (_e *LinkRepo_Expecter) GetByID(context1 interface{}, s interface{}) *LinkRepo_GetByID_Call {
-	return &LinkRepo_GetByID_Call{Call: _e.mock.On("GetByID", context1, s)}
+func (_e *LinkRepo_Expecter) GetByIDOrURL(context1 interface{}, s interface{}) *LinkRepo_GetByIDOrURL_Call {
+	return &LinkRepo_GetByIDOrURL_Call{Call: _e.mock.On("GetByIDOrURL", context1, s)}
 }
 
-func (_c *LinkRepo_GetByID_Call) Run(run func(context1 context.Context, s string)) *LinkRepo_GetByID_Call {
+func (_c *LinkRepo_GetByIDOrURL_Call) Run(run func(context1 context.Context, s string)) *LinkRepo_GetByIDOrURL_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		var arg0 context.Context
 		if args[0] != nil {
@@ -153,80 +153,72 @@ func (_c *LinkRepo_GetByID_Call) Run(run func(context1 context.Context, s string
 	return _c
 }
 
-func (_c *LinkRepo_GetByID_Call) Return(link *entity.Link, err error) *LinkRepo_GetByID_Call {
+func (_c *LinkRepo_GetByIDOrURL_Call) Return(link *entity.Link, err error) *LinkRepo_GetByIDOrURL_Call {
 	_c.Call.Return(link, err)
 	return _c
 }
 
-func (_c *LinkRepo_GetByID_Call) RunAndReturn(run func(context1 context.Context, s string) (*entity.Link, error)) *LinkRepo_GetByID_Call {
+func (_c *LinkRepo_GetByIDOrURL_Call) RunAndReturn(run func(context1 context.Context, s string) (*entity.Link, error)) *LinkRepo_GetByIDOrURL_Call {
 	_c.Call.Return(run)
 	return _c
 }
 
-// GetByURL provides a mock function for the type LinkRepo
-func (_mock *LinkRepo) GetByURL(context1 context.Context, s string) (*entity.Link, error) {
-	ret := _mock.Called(context1, s)
+// GetSequence provides a mock function for the type LinkRepo
+func (_mock *LinkRepo) GetSequence(context1 context.Context) (uint64, error) {
+	ret := _mock.Called(context1)
 
 	if len(ret) == 0 {
-		panic("no return value specified for GetByURL")
+		panic("no return value specified for GetSequence")
 	}
 
-	var r0 *entity.Link
+	var r0 uint64
 	var r1 error
-	if returnFunc, ok := ret.Get(0).(func(context.Context, string) (*entity.Link, error)); ok {
-		return returnFunc(context1, s)
+	if returnFunc, ok := ret.Get(0).(func(context.Context) (uint64, error)); ok {
+		return returnFunc(context1)
 	}
-	if returnFunc, ok := ret.Get(0).(func(context.Context, string) *entity.Link); ok {
-		r0 = returnFunc(context1, s)
+	if returnFunc, ok := ret.Get(0).(func(context.Context) uint64); ok {
+		r0 = returnFunc(context1)
 	} else {
-		if ret.Get(0) != nil {
-			r0 = ret.Get(0).(*entity.Link)
-		}
+		r0 = ret.Get(0).(uint64)
 	}
-	if returnFunc, ok := ret.Get(1).(func(context.Context, string) error); ok {
-		r1 = returnFunc(context1, s)
+	if returnFunc, ok := ret.Get(1).(func(context.Context) error); ok {
+		r1 = returnFunc(context1)
 	} else {
 		r1 = ret.Error(1)
 	}
 	return r0, r1
 }
 
-// LinkRepo_GetByURL_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetByURL'
-type LinkRepo_GetByURL_Call struct {
+// LinkRepo_GetSequence_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetSequence'
+type LinkRepo_GetSequence_Call struct {
 	*mock.Call
 }
 
-// GetByURL is a helper method to define mock.On call
+// GetSequence is a helper method to define mock.On call
 //   - context1 context.Context
-//   - s string
-func (_e *LinkRepo_Expecter) GetByURL(context1 interface{}, s interface{}) *LinkRepo_GetByURL_Call {
-	return &LinkRepo_GetByURL_Call{Call: _e.mock.On("GetByURL", context1, s)}
+func (_e *LinkRepo_Expecter) GetSequence(context1 interface{}) *LinkRepo_GetSequence_Call {
+	return &LinkRepo_GetSequence_Call{Call: _e.mock.On("GetSequence", context1)}
 }
 
-func (_c *LinkRepo_GetByURL_Call) Run(run func(context1 context.Context, s string)) *LinkRepo_GetByURL_Call {
+func (_c *LinkRepo_GetSequence_Call) Run(run func(context1 context.Context)) *LinkRepo_GetSequence_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		var arg0 context.Context
 		if args[0] != nil {
 			arg0 = args[0].(context.Context)
 		}
-		var arg1 string
-		if args[1] != nil {
-			arg1 = args[1].(string)
-		}
 		run(
 			arg0,
-			arg1,
 		)
 	})
 	return _c
 }
 
-func (_c *LinkRepo_GetByURL_Call) Return(link *entity.Link, err error) *LinkRepo_GetByURL_Call {
-	_c.Call.Return(link, err)
+func (_c *LinkRepo_GetSequence_Call) Return(v uint64, err error) *LinkRepo_GetSequence_Call {
+	_c.Call.Return(v, err)
 	return _c
 }
 
-func (_c *LinkRepo_GetByURL_Call) RunAndReturn(run func(context1 context.Context, s string) (*entity.Link, error)) *LinkRepo_GetByURL_Call {
+func (_c *LinkRepo_GetSequence_Call) RunAndReturn(run func(context1 context.Context) (uint64, error)) *LinkRepo_GetSequence_Call {
 	_c.Call.Return(run)
 	return _c
 }

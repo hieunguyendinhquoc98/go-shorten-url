@@ -1,5 +1,0 @@
-package initializer
-
-func Init() {
-
-}

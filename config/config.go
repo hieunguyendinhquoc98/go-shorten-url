@@ -5,9 +5,10 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/hieunguyendinhquoc98/go-shorten-url/pkg/config"
-
+	"github.com/gin-gonic/gin"
 	log "github.com/sirupsen/logrus"
+
+	"github.com/hieunguyendinhquoc98/go-shorten-url/pkg/config"
 )
 
 var (
@@ -30,7 +31,17 @@ const (
 // values contains the non-secret configuration fields for the application.
 type values struct {
 	ServerAddress string `yaml:"server_address"`
+	BaseURL       string `yaml:"base_url" default:"http://localhost:3000/"`
 	LoggerLevel   string `yaml:"logger_level" default:"info"`
+	DatabaseURL   string `yaml:"database_url"`
+	Redis         Redis  `yaml:"redis"`
+	SlugLength    int    `default:"7"`
+	SecretKey     uint64 `yaml:"secret_key"`
+}
+type Redis struct {
+	Host     string `yaml:"host" default:"localhost"`
+	Port     int    `yaml:"port" default:"6379"`
+	Password string `yaml:"password"`
 }
 
 func LoadConfigs() {
@@ -43,7 +54,7 @@ func LoadConfigs() {
 
 func loadConfigurationValues(filePath string) values {
 	v := values{}
-	var ctx = context.Background()
+	ctx := context.Background()
 	err := config.Load(ctx, &v,
 		config.WithEnv(""),
 		config.WithYaml(filePath),
@@ -52,4 +63,15 @@ func loadConfigurationValues(filePath string) values {
 		log.WithError(err).Panic("failed to load configuration.")
 	}
 	return v
+}
+
+func IsProdEnv() bool {
+	return Environment == Production
+}
+
+func GetGinMode() string {
+	if IsProdEnv() {
+		return gin.ReleaseMode
+	}
+	return gin.DebugMode
 }

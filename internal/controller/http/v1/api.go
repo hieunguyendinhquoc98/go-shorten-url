@@ -3,40 +3,47 @@ package v1
 import (
 	"net/http"
 
-	"github.com/hieunguyendinhquoc98/go-shorten-url/docs"
-
 	"github.com/gin-gonic/gin"
-	"github.com/hieunguyendinhquoc98/go-shorten-url/internal/controller/http/middleware"
-	"github.com/hieunguyendinhquoc98/go-shorten-url/internal/logic"
 	swaggerfiles "github.com/swaggo/files"
 	ginSwagger "github.com/swaggo/gin-swagger"
+
+	"github.com/hieunguyendinhquoc98/go-shorten-url/config"
+	"github.com/hieunguyendinhquoc98/go-shorten-url/docs"
+	"github.com/hieunguyendinhquoc98/go-shorten-url/internal/controller/http/middleware"
+	"github.com/hieunguyendinhquoc98/go-shorten-url/internal/logic"
 )
 
 type Server struct {
-	Gin *gin.Engine
-}
-
-type Dependencies struct {
+	Gin   *gin.Engine
 	logic logic.Logic
 }
 
+type Dependencies struct {
+	Logic logic.Logic
+}
+
 func NewServer(deps *Dependencies) *Server {
-	gin.SetMode(gin.ReleaseMode)
+	gin.SetMode(config.GetGinMode())
 	r := gin.New()
-	// middlewares
-	r.Use(middleware.AllowCORSHandler())
-	r.Use(gin.Recovery())
+	r.Use(middleware.AllowCORSHandler(), gin.Recovery())
+	if !config.IsProdEnv() {
+		r.Use(gin.Logger())
+	}
 	// swagger config
 	docs.SwaggerInfo.BasePath = "/api/v1"
 
 	s := &Server{
-		Gin: r,
+		Gin:   r,
+		logic: deps.Logic,
 	}
 
 	r.GET("/swagger/*any", ginSwagger.WrapHandler(swaggerfiles.Handler))
-	clientAPI := r.Group("/api/v1")
+	v1 := r.Group("/api/v1")
 	{
-		clientAPI.GET("health", s.HealthCheck)
+		v1.GET("/health", s.HealthCheck)
+		v1.POST("/encode", s.Encode)
+		v1.POST("/decode", s.Decode)
+		v1.GET("/:id", s.Redirect)
 	}
 
 	return s

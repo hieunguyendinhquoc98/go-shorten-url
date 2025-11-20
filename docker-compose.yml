@@ -3,7 +3,7 @@ services:
   go-shorten-url:
     build:
       context: ..
-      dockerfile: ./internal/docker/Dockerfile
+      dockerfile: ./deployment/Dockerfile
     ports:
       - "3000:3000"
 volumes:
