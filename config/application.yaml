@@ -1,8 +1,9 @@
 server_address: :3000
+base_url: http://localhost:3000
 log_level: debug
-database_url:
+database_url: postgres://postgres:123456@localhost:5432/gsudb?sslmode=disable
 redis:
-  host:
-  port:
-  password:
-secret_key:
+  host: redis-15016.c51.ap-southeast-2-1.ec2.cloud.redislabs.com
+  port: 15016
+  password: xkVp6XCsFtLJWypQVE4cWfuWpvM0B0kW
+secret_key: 13894627129084736219

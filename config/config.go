@@ -31,19 +31,19 @@ const (
 // values contains the non-secret configuration fields for the application.
 type values struct {
 	ServerAddress string `yaml:"server_address"`
-	BaseURL       string `yaml:"base_url" default:"http://localhost:3000/"`
+	BaseURL       string `yaml:"base_url" default:"http://localhost:3000/" envconfig:"BASE_URL"`
 	LoggerLevel   string `yaml:"logger_level" default:"info"`
-	DatabaseURL   string `yaml:"database_url"`
+	DatabaseURL   string `yaml:"database_url" envconfig:"DATABASE_URL"`
 	Redis         Redis  `yaml:"redis"`
 	SlugLength    int    `default:"7"`
-	SecretKey     uint64 `yaml:"secret_key"`
+	SecretKey     uint64 `yaml:"secret_key" envconfig:"SECRET_KEY"`
 	RateFormat    string `default:"5-S"`
 }
 
 type Redis struct {
-	Host     string `yaml:"host" default:"localhost"`
-	Port     int    `yaml:"port" default:"6379"`
-	Password string `yaml:"password"`
+	Host     string `yaml:"host" default:"localhost" envconfig:"REDIS_HOST"`
+	Port     int    `yaml:"port" default:"15016" envconfig:"REDIS_PORT"`
+	Password string `yaml:"password" envconfig:"REDIS_PASSWORD"`
 }
 
 func LoadConfigs() {
