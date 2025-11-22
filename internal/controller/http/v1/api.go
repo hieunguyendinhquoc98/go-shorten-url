@@ -27,7 +27,7 @@ type Dependencies struct {
 func NewServer(deps *Dependencies) *Server {
 	gin.SetMode(config.GetGinMode())
 	r := gin.New()
-	r.Use(middleware.AllowCORSHandler(), gin.Recovery(), middleware.NewLimiter(deps.Cache))
+	r.Use(middleware.AllowCORSHandler(), gin.Recovery())
 	if !config.IsProdEnv() {
 		r.Use(gin.Logger())
 	}
@@ -40,12 +40,13 @@ func NewServer(deps *Dependencies) *Server {
 	}
 
 	r.GET("/swagger/*any", ginSwagger.WrapHandler(swaggerfiles.Handler))
+	r.GET("/:id", s.Redirect)
+	r.Use(middleware.NewLimiter(deps.Cache))
 	v1 := r.Group("/api/v1")
 	{
 		v1.GET("/health", s.HealthCheck)
 		v1.POST("/encode", s.Encode)
 		v1.POST("/decode", s.Decode)
-		v1.GET("/:id", s.Redirect)
 	}
 
 	return s

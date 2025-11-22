@@ -11,10 +11,9 @@ func OK(context *gin.Context, body any) {
 }
 
 func ServerError(context *gin.Context) {
-	context.JSON(http.StatusInternalServerError, gin.H{
+	context.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{
 		"message": http.StatusText(http.StatusInternalServerError),
 	})
-	context.Abort()
 }
 
 func BadRequest(context *gin.Context, message string) {
@@ -24,16 +23,17 @@ func BadRequest(context *gin.Context, message string) {
 			"message": message,
 		}
 	}
-	context.JSON(http.StatusBadRequest, handler)
-	context.Abort()
+	context.AbortWithStatusJSON(http.StatusBadRequest, handler)
 }
 
 func Unauthorized(context *gin.Context) {
-	context.JSON(http.StatusUnauthorized, gin.H{"message": http.StatusText(http.StatusUnauthorized)})
-	context.Abort()
+	context.AbortWithStatusJSON(http.StatusUnauthorized, gin.H{"message": http.StatusText(http.StatusUnauthorized)})
 }
 
 func TooManyRequests(context *gin.Context) {
-	context.JSON(http.StatusTooManyRequests, gin.H{"message": http.StatusText(http.StatusTooManyRequests)})
-	context.Abort()
+	context.AbortWithStatusJSON(http.StatusTooManyRequests, gin.H{"message": http.StatusText(http.StatusTooManyRequests)})
+}
+
+func NotFound(context *gin.Context) {
+	context.AbortWithStatusJSON(http.StatusNotFound, gin.H{"message": http.StatusText(http.StatusNotFound)})
 }

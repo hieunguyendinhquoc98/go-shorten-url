@@ -15,6 +15,10 @@ func (s Server) Decode(context *gin.Context) {
 		http.BadRequest(context, err.Error())
 		return
 	}
+	if !req.IsValid() {
+		http.BadRequest(context, "invalid url")
+		return
+	}
 	resp, err := s.logic.Decode(context, req)
 	if err != nil {
 		logx.Errorf("api: Decode failed on err: %v", err.Error())

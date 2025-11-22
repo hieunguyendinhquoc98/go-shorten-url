@@ -30,7 +30,7 @@ const (
 
 // values contains the non-secret configuration fields for the application.
 type values struct {
-	ServerAddress string `yaml:"server_address"`
+	ServerAddress string `yaml:"server_address" default:":3000" envconfig:"SERVER_ADDRESS"`
 	BaseURL       string `yaml:"base_url" default:"http://localhost:3000/" envconfig:"BASE_URL"`
 	LoggerLevel   string `yaml:"logger_level" default:"info"`
 	DatabaseURL   string `yaml:"database_url" envconfig:"DATABASE_URL"`

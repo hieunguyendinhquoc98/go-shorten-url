@@ -1,5 +1,5 @@
 server_address: :3000
-base_url: http://localhost:3000
+base_url: http://localhost:3000/
 log_level: debug
 database_url: postgres://postgres:123456@localhost:5432/gsudb?sslmode=disable
 redis:
