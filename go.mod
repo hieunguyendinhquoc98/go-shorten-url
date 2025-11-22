@@ -1,6 +1,6 @@
 module github.com/hieunguyendinhquoc98/go-shorten-url
 
-go 1.25.3
+go 1.25
 
 require (
 	github.com/gin-contrib/cors v1.7.6
