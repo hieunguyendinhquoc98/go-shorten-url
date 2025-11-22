@@ -37,7 +37,9 @@ type values struct {
 	Redis         Redis  `yaml:"redis"`
 	SlugLength    int    `default:"7"`
 	SecretKey     uint64 `yaml:"secret_key"`
+	RateFormat    string `default:"5-S"`
 }
+
 type Redis struct {
 	Host     string `yaml:"host" default:"localhost"`
 	Port     int    `yaml:"port" default:"6379"`
@@ -52,6 +54,8 @@ func LoadConfigs() {
 	Values = loadConfigurationValues(fmt.Sprintf("config/%s.yaml", Environment))
 }
 
+// loadConfigurationValues loads YAML first then applies environment variable overrides.
+// This allows container deployments to override values without editing bundled YAML.
 func loadConfigurationValues(filePath string) values {
 	v := values{}
 	ctx := context.Background()

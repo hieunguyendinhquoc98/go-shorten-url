@@ -1,6 +1,7 @@
 package v1
 
 import (
+	"github.com/redis/go-redis/v9"
 	"net/http"
 
 	"github.com/gin-gonic/gin"
@@ -14,18 +15,19 @@ import (
 )
 
 type Server struct {
-	Gin   *gin.Engine
+	*gin.Engine
 	logic logic.Logic
 }
 
 type Dependencies struct {
 	Logic logic.Logic
+	Cache *redis.Client
 }
 
 func NewServer(deps *Dependencies) *Server {
 	gin.SetMode(config.GetGinMode())
 	r := gin.New()
-	r.Use(middleware.AllowCORSHandler(), gin.Recovery())
+	r.Use(middleware.AllowCORSHandler(), gin.Recovery(), middleware.NewLimiter(deps.Cache))
 	if !config.IsProdEnv() {
 		r.Use(gin.Logger())
 	}
@@ -33,8 +35,8 @@ func NewServer(deps *Dependencies) *Server {
 	docs.SwaggerInfo.BasePath = "/api/v1"
 
 	s := &Server{
-		Gin:   r,
-		logic: deps.Logic,
+		Engine: r,
+		logic:  deps.Logic,
 	}
 
 	r.GET("/swagger/*any", ginSwagger.WrapHandler(swaggerfiles.Handler))

@@ -65,7 +65,7 @@ func main() {
 
 func runMigrations(up bool, dbStr string) error {
 	p := &postgres.Postgres{}
-	driver, err := p.Open(fmt.Sprintf("%v?sslmode=disable", dbStr))
+	driver, err := p.Open(dbStr)
 	if err != nil {
 		logx.Panicf("migrate: open driver connection migration failure on project [%v] with errors %v", options.project, err)
 	}

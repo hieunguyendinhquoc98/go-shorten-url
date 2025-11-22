@@ -11,6 +11,7 @@ DOCKER_RUN_GO = docker run \
 
 CMD_PATH = app
 MIGRATE_PATH = cmd/migrate/main.go
+.PHONY: build
 
 install:
 	go install github.com/vektra/mockery/v3@latest
@@ -49,7 +50,8 @@ lint: fmt
 	golangci-lint run --fix
 
 build:
-	CGO_ENABLED=0 go build $(GO_BUILD_FLAGS) -o build/apis cmd/$(CMD_PATH)/*.go
+	rm -rf build
+	CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build  $(GO_BUILD_FLAGS) -o build/$(CMD_PATH) cmd/$(CMD_PATH)/*.go
 
 mockery:
 	mockery
@@ -62,8 +64,8 @@ swag-fmt:
 swag: swag-fmt
 	swag init -g cmd/$(CMD_PATH)/main.go
 
-docker-up:
-	docker-compose -f docker-compose.yml up --build -d
+docker:
+	docker-compose up --build -d
 
 migrate:
 	go run $(MIGRATE_PATH) --project shortener --up true

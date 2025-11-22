@@ -1,24 +1,18 @@
-# Use an official Golang runtime as a base image
-FROM golang:latest AS builder
+FROM golang:1.25.3 AS builder
 
 WORKDIR /app
 
-# Copy the local code to the container
-COPY .. .
+COPY . .
 
-# Build the Golang application
 RUN make build
 
-# Use a minimal Alpine image as the final base image
-FROM alpine:latest
-
+FROM alpine:3.20
 WORKDIR /app
 
-# Copy the necessary files from the builder stage
-COPY --from=builder /app/build/apis .
-COPY --from=builder /app/configs configs
-# Expose the port on which the Golang service will run
+COPY --from=builder /app/build/app .
+COPY --from=builder /app/config config
+
+ENV ENVIRONMENT=production
 EXPOSE 3000
 
-# Set the entry point for the container
-ENTRYPOINT ["./apis"]
+ENTRYPOINT ["./app"]

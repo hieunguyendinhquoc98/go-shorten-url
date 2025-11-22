@@ -22,7 +22,7 @@ func main() {
 		logx.Panicf("failed to initialize secure random seed: %v", err)
 	}
 	config.LoadConfigs()
-	// Boostrap to load environment configuration.
+	// Bootstrap to load environment configuration.
 	logx.New(logx.WithLevel(config.Values.LoggerLevel))
 
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
@@ -50,10 +50,11 @@ func main() {
 
 	server := v1.NewServer(&v1.Dependencies{
 		Logic: logicInstance,
+		Cache: cache,
 	})
 
-	if e := server.Gin.Run(config.Values.ServerAddress); e != nil {
-		logx.Panicf("main : failed to start server on err %v", e)
+	if err = server.Run(config.Values.ServerAddress); err != nil {
+		logx.Panicf("main : failed to start server on err %v", err)
 	}
 }
 
