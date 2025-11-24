@@ -1,6 +1,4 @@
-base_url:
 log_level: debug
-database_url:
 redis:
   host: redis-15016.c51.ap-southeast-2-1.ec2.cloud.redislabs.com
   port: 15016
