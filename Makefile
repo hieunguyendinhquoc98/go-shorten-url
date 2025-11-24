@@ -21,8 +21,10 @@ tidy:
 
 deps-cleancache:
 	go clean -modcache
+
 darwin:
 	go env -w GOOS=darwin
+
 winos:
 	go env -w GOOS=windows
 
@@ -48,10 +50,6 @@ coverage:
 lint: fmt
 	golangci-lint run --fix
 
-build:
-	rm -rf build
-	CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build  $(GO_BUILD_FLAGS) -o build/$(CMD_PATH) cmd/$(CMD_PATH)/*.go
-
 mockery:
 	mockery
 
@@ -69,7 +67,12 @@ docker-local:
 migrate:
 	go run $(MIGRATE_PATH) --project shortener --up true
 
-docker-build:
-	rm -f app migrate
-	CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build $(GO_BUILD_FLAGS) -o app ./cmd/app
-	CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build $(GO_BUILD_FLAGS) -o migrate ./cmd/migrate
+build:
+	rm -rf build
+	CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build $(GO_BUILD_FLAGS) -o build/$(CMD_PATH) ./cmd/app
+	CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build $(GO_BUILD_FLAGS) -o build/migrate ./cmd/migrate
+	cp config -r ./build/config
+
+run-prod:
+	./build/migrate --project "$PROJECT" --up true
+	./build/app

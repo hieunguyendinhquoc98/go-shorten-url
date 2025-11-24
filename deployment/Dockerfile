@@ -5,7 +5,7 @@ RUN apk add --no-cache git ca-certificates make
 COPY go.mod go.sum vendor/ ./
 COPY . .
 
-RUN make docker-build
+RUN make build
 
 FROM alpine:3.20
 WORKDIR /app
