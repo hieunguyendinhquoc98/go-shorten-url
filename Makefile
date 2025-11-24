@@ -67,13 +67,7 @@ docker-local:
 migrate:
 	go run $(MIGRATE_PATH) --project shortener --up true
 
-build:
+build: migrate
 	rm -rf build
 	CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build $(GO_BUILD_FLAGS) -o build/$(CMD_PATH) ./cmd/app
-	CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build $(GO_BUILD_FLAGS) -o build/migrate ./cmd/migrate
 	cp config -r ./build/config
-	cp Makefile ./build/Makefile
-
-run-prod:
-	./build/migrate --project "$PROJECT" --up true
-	./build/app
