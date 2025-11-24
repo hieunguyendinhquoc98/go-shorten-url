@@ -8,6 +8,18 @@ import (
 	"github.com/hieunguyendinhquoc98/go-shorten-url/pkg/logx"
 )
 
+// Decode godoc
+//
+//	@Summary		Expand a shortened URL
+//	@Description	Takes a short URL (or slug) and returns the original long URL.
+//	@Tags			decode
+//	@Accept			json
+//	@Produce		json
+//	@Param			request	body		models.DecodeRequest	true	"Decode payload"
+//	@Success		200		{object}	models.DecodeResponse
+//	@Failure		400		{object}	map[string]string	"Bad request"
+//	@Failure		500		{object}	map[string]string	"Internal server error"
+//	@Router			/api/v1/decode [post]
 func (s Server) Decode(context *gin.Context) {
 	var req *models.DecodeRequest
 	if err := context.ShouldBindJSON(&req); err != nil {

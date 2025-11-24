@@ -2,10 +2,11 @@ package models
 
 import (
 	"fmt"
-	"github.com/hieunguyendinhquoc98/go-shorten-url/config"
 	"regexp"
 	"strings"
 	"sync"
+
+	"github.com/hieunguyendinhquoc98/go-shorten-url/config"
 )
 
 type DecodeRequest struct {

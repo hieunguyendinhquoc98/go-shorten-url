@@ -1,6 +1,124 @@
+definitions:
+  models.DecodeRequest:
+    properties:
+      url:
+        type: string
+    type: object
+  models.DecodeResponse:
+    properties:
+      originalURL:
+        type: string
+    type: object
+  models.EncodeRequest:
+    properties:
+      url:
+        type: string
+    required:
+    - url
+    type: object
+  models.EncodeResponse:
+    properties:
+      id:
+        type: string
+      short_url:
+        type: string
+      url:
+        type: string
+    type: object
 info:
   contact: {}
 paths:
+  /{id}:
+    get:
+      description: Redirects the user agent to the original long URL based on slug.
+      parameters:
+      - description: Slug ID
+        in: path
+        name: id
+        required: true
+        type: string
+      responses:
+        "302":
+          description: Found
+        "400":
+          description: Invalid slug
+          schema:
+            type: string
+        "404":
+          description: Not found
+          schema:
+            type: string
+      summary: Redirect to original URL
+      tags:
+      - redirect
+  /api/v1/decode:
+    post:
+      consumes:
+      - application/json
+      description: Takes a short URL (or slug) and returns the original long URL.
+      parameters:
+      - description: Decode payload
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.DecodeRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.DecodeResponse'
+        "400":
+          description: Bad request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal server error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Expand a shortened URL
+      tags:
+      - decode
+  /api/v1/encode:
+    post:
+      consumes:
+      - application/json
+      description: Accepts a long URL and returns a shortened slug + full short URL.
+      parameters:
+      - description: Encode payload
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.EncodeRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.EncodeResponse'
+        "400":
+          description: Bad request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal server error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Shorten a URL
+      tags:
+      - encode
   /health:
     get:
       consumes:

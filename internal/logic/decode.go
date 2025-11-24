@@ -2,8 +2,9 @@ package logic
 
 import (
 	"context"
-	"github.com/hieunguyendinhquoc98/go-shorten-url/pkg/logx"
 	"time"
+
+	"github.com/hieunguyendinhquoc98/go-shorten-url/pkg/logx"
 
 	"github.com/hieunguyendinhquoc98/go-shorten-url/internal/controller/http/v1/models"
 )
@@ -17,11 +18,11 @@ func (l *logicImpl) Decode(ctx context.Context, req *models.DecodeRequest) (*mod
 			nil
 	}
 	link, err := l.db.GetByIDOrURL(ctx, req.GetID())
-	if link == nil {
-		return &models.DecodeResponse{}, nil
-	}
 	if err != nil {
 		return nil, err
+	}
+	if link == nil {
+		return &models.DecodeResponse{}, nil
 	}
 	defer l.cache.Set(ctx, "sl:id:"+req.GetID(), link.URL, ttl)
 	return &models.DecodeResponse{OriginalURL: link.URL}, nil

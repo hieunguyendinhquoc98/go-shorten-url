@@ -13,6 +13,10 @@ import (
 const prefixLimiter = "limiter"
 
 func NewLimiter(cli *redis.Client) gin.HandlerFunc {
+	if cli == nil || len(config.Values.RateFormat) == 0 {
+		return func(c *gin.Context) { c.Next() }
+	}
+
 	serverRate, err := limiter.NewRateFromFormatted(config.Values.RateFormat)
 	if err != nil {
 		logx.Panicf("limiter: create rate limit failed on err: %v", err)

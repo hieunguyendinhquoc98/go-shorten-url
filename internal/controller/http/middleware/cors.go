@@ -7,8 +7,9 @@ import (
 
 func AllowCORSHandler() gin.HandlerFunc {
 	config := cors.DefaultConfig()
-	config.AllowAllOrigins = true
+	config.AllowOrigins = []string{"http://localhost:4200"}
+	config.AllowHeaders = []string{"Origin", "Content-Length", "Content-Type"}
+	config.AllowMethods = []string{"GET", "POST"}
 	config.AllowCredentials = true
-	config.AllowHeaders = []string{"Origin", "Content-Length", "Content-Type", "UserId", "Role"}
 	return cors.New(config)
 }

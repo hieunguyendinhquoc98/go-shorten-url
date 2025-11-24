@@ -35,7 +35,7 @@ type values struct {
 	LoggerLevel   string `yaml:"logger_level" default:"info"`
 	DatabaseURL   string `envconfig:"DATABASE_URL" default:"postgres://postgres:123456@localhost:5432/gsudb?sslmode=disable"`
 	Redis         Redis  `yaml:"redis"`
-	SlugLength    int    `default:"7"`
+	SlugLength    int    `default:"6"`
 	SecretKey     uint64 `yaml:"secret_key" envconfig:"SECRET_KEY"`
 	RateFormat    string `default:"5-S"`
 }

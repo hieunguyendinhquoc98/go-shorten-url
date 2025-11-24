@@ -1,8 +1,9 @@
 package v1
 
 import (
-	"github.com/redis/go-redis/v9"
 	"net/http"
+
+	"github.com/redis/go-redis/v9"
 
 	"github.com/gin-gonic/gin"
 	swaggerfiles "github.com/swaggo/files"

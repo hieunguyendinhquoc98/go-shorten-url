@@ -2,8 +2,9 @@ package entity
 
 import (
 	"fmt"
-	"github.com/hieunguyendinhquoc98/go-shorten-url/config"
 	"time"
+
+	"github.com/hieunguyendinhquoc98/go-shorten-url/config"
 )
 
 type Link struct {

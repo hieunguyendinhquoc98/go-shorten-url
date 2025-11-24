@@ -7,6 +7,16 @@ import (
 	"github.com/hieunguyendinhquoc98/go-shorten-url/pkg/http"
 )
 
+// Redirect godoc
+//
+//	@Summary		Redirect to original URL
+//	@Description	Redirects the user agent to the original long URL based on slug.
+//	@Tags			redirect
+//	@Param			id	path	string	true	"Slug ID"
+//	@Success		302	"Found"
+//	@Failure		400	{string}	string	"Invalid slug"
+//	@Failure		404	{string}	string	"Not found"
+//	@Router			/{id} [get]
 func (s Server) Redirect(context *gin.Context) {
 	id := context.Param("id")
 	req := &models.DecodeRequest{URL: models.BuildShortURL(id)}

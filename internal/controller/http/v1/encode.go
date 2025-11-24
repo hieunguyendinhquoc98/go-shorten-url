@@ -8,6 +8,18 @@ import (
 	"github.com/hieunguyendinhquoc98/go-shorten-url/pkg/logx"
 )
 
+// Encode godoc
+//
+//	@Summary		Shorten a URL
+//	@Description	Accepts a long URL and returns a shortened slug + full short URL.
+//	@Tags			encode
+//	@Accept			json
+//	@Produce		json
+//	@Param			request	body		models.EncodeRequest	true	"Encode payload"
+//	@Success		200		{object}	models.EncodeResponse
+//	@Failure		400		{object}	map[string]string	"Bad request"
+//	@Failure		500		{object}	map[string]string	"Internal server error"
+//	@Router			/api/v1/encode [post]
 func (s Server) Encode(context *gin.Context) {
 	var req *models.EncodeRequest
 	if err := context.ShouldBindJSON(&req); err != nil {

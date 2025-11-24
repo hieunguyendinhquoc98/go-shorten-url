@@ -2,8 +2,9 @@ package logx
 
 import (
 	"context"
-	"github.com/jackc/pgx/v5"
 	"time"
+
+	"github.com/jackc/pgx/v5"
 )
 
 func NewQueryTracer() pgx.QueryTracer {

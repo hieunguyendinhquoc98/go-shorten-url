@@ -6,6 +6,8 @@ import (
 	"fmt"
 	"time"
 
+	"golang.org/x/sync/errgroup"
+
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/redis/go-redis/v9"
 
@@ -17,8 +19,7 @@ import (
 
 func main() {
 	var seed [8]byte
-	_, err := rand.Read(seed[:])
-	if err != nil {
+	if _, err := rand.Read(seed[:]); err != nil {
 		logx.Panicf("failed to initialize secure random seed: %v", err)
 	}
 	config.LoadConfigs()
@@ -28,23 +29,34 @@ func main() {
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
 
-	conn, err := initDatabaseConn(ctx)
-	if err != nil {
-		logx.Panicf("init database failed: %v", err)
-	}
-
-	cache, err := initCache(ctx)
-	if err != nil {
-		logx.Panicf("init redis failed: %v", err)
-	}
+	var (
+		err   error
+		eg    errgroup.Group
+		pool  *pgxpool.Pool
+		cache *redis.Client
+	)
 
 	defer func() {
-		conn.Release()
+		pool.Close()
 		_ = cache.Close()
 	}()
 
+	eg.Go(func() error {
+		pool, err = initDatabasePool(ctx)
+		return err
+	})
+
+	eg.Go(func() error {
+		cache, err = initCache(ctx)
+		return err
+	})
+
+	if err = eg.Wait(); err != nil {
+		logx.Panicf("failed to initialize dependencies: %v", err)
+	}
+
 	logicInstance := logic.New(&logic.Deps{
-		DBConn: conn,
+		DBPool: pool,
 		Cache:  cache,
 	})
 
@@ -58,7 +70,7 @@ func main() {
 	}
 }
 
-func initDatabaseConn(ctx context.Context) (*pgxpool.Conn, error) {
+func initDatabasePool(ctx context.Context) (*pgxpool.Pool, error) {
 	cfg, err := pgxpool.ParseConfig(config.Values.DatabaseURL)
 	if err != nil {
 		return nil, err
@@ -68,19 +80,13 @@ func initDatabaseConn(ctx context.Context) (*pgxpool.Conn, error) {
 	if err != nil {
 		return nil, err
 	}
-
-	conn, err := pool.Acquire(ctx)
-	if err != nil {
-		return nil, err
-	}
-
 	pingCtx, cancel := context.WithTimeout(ctx, 5*time.Second)
 	defer cancel()
-	if err = conn.Ping(pingCtx); err != nil {
+	if err = pool.Ping(pingCtx); err != nil {
 		return nil, err
 	}
 	logx.Infoln("connected to database successfully")
-	return conn, nil
+	return pool, nil
 }
 
 func initCache(ctx context.Context) (*redis.Client, error) {

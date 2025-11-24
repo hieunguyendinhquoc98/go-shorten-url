@@ -2,6 +2,7 @@ package logic
 
 import (
 	"context"
+	"time"
 
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/redis/go-redis/v9"
@@ -17,19 +18,24 @@ type Logic interface {
 
 var _ Logic = (*logicImpl)(nil)
 
+type CacheClient interface {
+	Get(context.Context, string) *redis.StringCmd
+	Set(context.Context, string, interface{}, time.Duration) *redis.StatusCmd
+}
+
 type logicImpl struct {
 	db    repo.LinkRepo
-	cache *redis.Client
+	cache CacheClient
 }
 
 type Deps struct {
-	DBConn *pgxpool.Conn
+	DBPool *pgxpool.Pool
 	Cache  *redis.Client
 }
 
 func New(deps *Deps) Logic {
 	return &logicImpl{
-		db:    repo.NewLinkRepo(deps.DBConn),
+		db:    repo.NewLinkRepo(deps.DBPool),
 		cache: deps.Cache,
 	}
 }

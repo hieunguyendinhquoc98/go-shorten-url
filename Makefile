@@ -15,7 +15,6 @@ MIGRATE_PATH = cmd/migrate/main.go
 install:
 	go install github.com/vektra/mockery/v3@latest
 	go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@latest
-	go install -mod=mod github.com/onsi/ginkgo/v2/ginkgo@latest
 tidy:
 	go mod tidy && go mod vendor
 
@@ -36,9 +35,6 @@ fmt:
 
 test:
 	go test ./...
-
-test-ginkgo:
-	ginkgo -r
 
 it-test:
 	go clean -testcache
