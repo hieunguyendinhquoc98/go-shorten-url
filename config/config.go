@@ -33,7 +33,7 @@ type values struct {
 	ServerAddress string `yaml:"server_address" default:":3000" envconfig:"SERVER_ADDRESS"`
 	BaseURL       string `yaml:"base_url" default:"http://localhost:3000/" envconfig:"BASE_URL"`
 	LoggerLevel   string `yaml:"logger_level" default:"info"`
-	DatabaseURL   string `yaml:"database_url" envconfig:"DATABASE_URL"`
+	DatabaseURL   string `envconfig:"DATABASE_URL" default:"postgres://postgres:123456@localhost:5432/gsudb?sslmode=disable"`
 	Redis         Redis  `yaml:"redis"`
 	SlugLength    int    `default:"7"`
 	SecretKey     uint64 `yaml:"secret_key" envconfig:"SECRET_KEY"`
@@ -41,8 +41,8 @@ type values struct {
 }
 
 type Redis struct {
-	Host     string `yaml:"host" default:"localhost" envconfig:"REDIS_HOST"`
-	Port     int    `yaml:"port" default:"15016" envconfig:"REDIS_PORT"`
+	Host     string `yaml:"host" envconfig:"REDIS_HOST"`
+	Port     int    `yaml:"port" default:"6379" envconfig:"REDIS_PORT"`
 	Password string `yaml:"password" envconfig:"REDIS_PASSWORD"`
 }
 

@@ -1,8 +1,55 @@
+version: '3.9'
 services:
-  go-shorten-url:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: gsudb
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - web_api
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    networks:
+      - web_api
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  app:
     build:
       context: .
-      dockerfile: ./deployment/Dockerfile
-    container_name: app-api
+      dockerfile: deployment/Dockerfile
+    environment:
+      DATABASE_URL: postgres://postgres:postgres@postgres:5432/gsudb?sslmode=disable
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      SECRET_KEY: 13894627129084736219
+      MIGRATE_RETRY: 20
+      MIGRATE_SLEEP_SECONDS: 2
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
     ports:
       - "3000:3000"
+    networks:
+      - web_api
+volumes:
+  pgdata:
+networks:
+  web_api:
+    driver: bridge
