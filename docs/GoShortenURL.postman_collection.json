@@ -1,0 +1,185 @@
+{
+	"info": {
+		"_postman_id": "8d8705bd-0a20-4227-bf0b-354e1224529b",
+		"name": "GoShortenURL",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "7562975"
+	},
+	"item": [
+		{
+			"name": "Prod",
+			"item": [
+				{
+					"name": "health prod",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://hieundq-go-shorten-url.onrender.com/api/v1/health",
+							"protocol": "https",
+							"host": [
+								"hieundq-go-shorten-url",
+								"onrender",
+								"com"
+							],
+							"path": [
+								"api",
+								"v1",
+								"health"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "encode",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"url\":\"https://stackoverflow.com/questions/64504879/how-to-log-queries-with-pgx\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://hieundq-go-shorten-url.onrender.com/api/v1/encode",
+							"protocol": "https",
+							"host": [
+								"hieundq-go-shorten-url",
+								"onrender",
+								"com"
+							],
+							"path": [
+								"api",
+								"v1",
+								"encode"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "decode",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"url\":\"https://hieundq-go-shorten-url.onrender.com/jb66xBX\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://hieundq-go-shorten-url.onrender.com/api/v1/decode",
+							"protocol": "https",
+							"host": [
+								"hieundq-go-shorten-url",
+								"onrender",
+								"com"
+							],
+							"path": [
+								"api",
+								"v1",
+								"decode"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Local",
+			"item": [
+				{
+					"name": "health",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/api/v1/health",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"v1",
+								"health"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "decode",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"url\":\"http://localhost:3000/JdA89LP\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/v1/decode",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"v1",
+								"decode"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "encode",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"url\":\"https://stackoverflow.com/questions/64504879/how-to-log-queries-with-pgx\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/v1/encode",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"v1",
+								"encode"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}

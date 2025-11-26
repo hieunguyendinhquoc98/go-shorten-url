@@ -13,6 +13,8 @@ A minimal URL shortening service implemented in Go using Redis and PostgreSQL.
 2. Configure environment variables for database & redis connections & secret keys in config/application.yaml file
 3. Run the Go:
    ```bash
+   make install
+   make tidy
    make migrate
    make run
    ```

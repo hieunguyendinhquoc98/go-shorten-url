@@ -38,20 +38,6 @@ Properties:
 - Hard to guess order: slugs do not reflect underlying sequence position due to permutation.
 - Extensible: increase `SlugLength` to expand space (`62^L`) without breaking previously issued slugs.
 
-Minimal pseudo‑code:
-```
-seq = nextval('link_seq')
-M   = 62^SlugLength
-y   = permute(seq, SecretKey)
-while y >= M {
-    y = permute(y, SecretKey) // cycle walk to stay inside space
-}
-slug = base62Fixed(y, SlugLength)
-```
-Where:
-- `permute` corresponds to `obfuscate64`.
-- `base62Fixed` produces exactly `SlugLength` characters because `y < 62^SlugLength` is guaranteed.
-
 Why NOT use a truncated hash (SHA256, etc.):
 - Truncation raises collision probability unless you add extra lookup/repair logic.
 - Hash output does not naturally fit a controlled numerical space—needs rejection or mapping.
@@ -67,7 +53,9 @@ This service shortens arbitrary user‑supplied URLs; that surface area invites 
 
 ### 1. Slug Enumeration / Brute Force
 **Description:** Automated scanning of the Base62 slug space to discover private or unlinked URLs.
+
 **Impact:** Leakage of internal / sensitive links.
+
 **Mitigations:**
 - Rate limit decode/redirect by IP (already using Redis limiter).
 - Uniform 404 responses (no distinction between non‑existent vs unauthorized).
@@ -81,7 +69,9 @@ This service shortens arbitrary user‑supplied URLs; that surface area invites 
 
 ### 2. Open Redirect Abuse
 **Description:** Use trusted domain short links to redirect users to malicious destinations.
+
 **Impact:** Phishing, brand reputation damage.
+
 **Mitigations:**
 - Validate scheme (allow only http/https).
 - Optional domain allow/deny lists.
@@ -93,7 +83,9 @@ This service shortens arbitrary user‑supplied URLs; that surface area invites 
 
 ### 3. Phishing via Mass Link Creation
 **Description:** Bulk creation of slugs all pointing to a phishing site.
+
 **Impact:** User compromise, spam.
+
 **Mitigations:**
 - Rate limit encode by IP.
 - Detect high encode velocity per domain / per IP.
@@ -104,7 +96,9 @@ This service shortens arbitrary user‑supplied URLs; that surface area invites 
 
 ### 4. Cache Poisoning (Redis)
 **Description:** Insertion of incorrect slug→URL mappings in cache.
+
 **Impact:** Forced redirection to attacker pages.
+
 **Mitigations:**
 - Namespaced keys `sl:id:<slug>`; do not expose cache mutation to clients.
 - Short TTL; authoritative source is PostgreSQL.
@@ -116,7 +110,9 @@ This service shortens arbitrary user‑supplied URLs; that surface area invites 
 
 ### 5. Rate Limit Bypass / Decode Flood
 **Description:** High volume hits to decode or redirect endpoints to exhaust resources.
+
 **Impact:** Elevated latency, possible outage.
+
 **Mitigations:**
 - Token bucket / sliding window (present).
 - 429 with `Retry-After` header.
@@ -128,7 +124,9 @@ This service shortens arbitrary user‑supplied URLs; that surface area invites 
 
 ### 6. General DoS / Resource Exhaustion
 **Description:** CPU, memory, or DB saturation by crafted traffic patterns.
+
 **Impact:** Degraded availability.
+
 **Mitigations:**
 - Bounded DB / Redis timeouts; connection pool size caps.
 - Circuit breaker or shed load on persistent backend latency spikes.
@@ -140,7 +138,9 @@ This service shortens arbitrary user‑supplied URLs; that surface area invites 
 
 ### 7. Race Conditions During Encode
 **Description:** Two simultaneous encode requests for the same URL.
+
 **Impact:** Duplicate work, potential inconsistent state.
+
 **Mitigations:**
 - `ON CONFLICT(url) DO NOTHING` then re‑read (already implemented).
 - Optional per‑URL lightweight lock (Redis SETNX) under extreme contention.
@@ -150,7 +150,9 @@ This service shortens arbitrary user‑supplied URLs; that surface area invites 
 
 ### 8. Secret Key Leakage / Poor Rotation
 **Description:** Exposure of permutation key enables order inference.
+
 **Impact:** Attackers approximate creation chronology.
+
 **Mitigations:**
 - Store key only in environment / secret manager.
 - Rotate forward only; old slugs remain valid (do not recompute).
@@ -162,7 +164,9 @@ This service shortens arbitrary user‑supplied URLs; that surface area invites 
 
 ### 9. SSRF (Server‑Side Request Forgery) via Encoded Internal URLs
 **Description:** Users encode internal service endpoints expecting others to indirectly access.
+
 **Impact:** Internal network exposure.
+
 **Mitigations:**
 - Reject private / loopback / link‑local IP ranges after DNS resolution.
 - Enforce scheme whitelist.
@@ -174,7 +178,9 @@ This service shortens arbitrary user‑supplied URLs; that surface area invites 
 
 ### 10. Future Metadata / XSS Risks
 **Description:** If you later fetch page titles or previews, returned HTML/JS could inject content.
+
 **Impact:** Stored or reflected XSS in analytics UI.
+
 **Mitigations:**
 - Strict HTML sanitization & escaping.
 - Prefer server‑side headless fetch with safe parsing; never render raw remote HTML.
@@ -185,7 +191,9 @@ This service shortens arbitrary user‑supplied URLs; that surface area invites 
 
 ### 11. Dangerous URL Schemes
 **Description:** `javascript:`, `data:`, `file:`, `ftp:` schemes abused for execution or exfiltration.
+
 **Impact:** Script execution or user confusion.
+
 **Mitigations:**
 - Enforce `http` / `https` only.
 - Reject others pre‑persist.
@@ -195,7 +203,9 @@ This service shortens arbitrary user‑supplied URLs; that surface area invites 
 
 ### 12. Replay / Idempotency Abuse
 **Description:** Repeated encode requests for same URL to consume resources.
+
 **Impact:** Wasteful DB hits.
+
 **Mitigations:**
 - Idempotent encode: return existing slug if URL already stored.
 - Optional Idempotency-Key for future complex operations.
@@ -205,7 +215,9 @@ This service shortens arbitrary user‑supplied URLs; that surface area invites 
 
 ### 13. Sequence Corruption / Reset
 **Description:** Manual tampering with PostgreSQL sequence (reset backwards).
+
 **Impact:** Potential slug duplication risk if logic altered.
+
 **Mitigations:**
 - Restrict sequence DDL privileges.
 - Monitor monotonicity; alert on regressions.
@@ -216,7 +228,9 @@ This service shortens arbitrary user‑supplied URLs; that surface area invites 
 
 ### 14. Side-Channel Inference
 **Description:** Statistical analysis of slug distribution to infer traffic volume/time.
+
 **Impact:** Leakage of business metrics.
+
 **Mitigations:**
 - Strong mixing (current permutation adequate for casual inference).
 - If needed, switch to AES-CTR or FPE for stronger diffusion.
@@ -226,7 +240,9 @@ This service shortens arbitrary user‑supplied URLs; that surface area invites 
 
 ### 15. Dependency / Supply Chain Vulnerabilities
 **Description:** Exploits in third-party libraries (gin, migrate, redis client).
+
 **Impact:** Remote code execution / data leaks.
+
 **Mitigations:**
 - Regular dependency scanning (gosec, `go list -m -u all`).
 - Vendor lock & reproducible builds.
@@ -238,7 +254,9 @@ This service shortens arbitrary user‑supplied URLs; that surface area invites 
 
 ### 16. Transport Security / MITM
 **Description:** Plain HTTP allows interception or alteration.
+
 **Impact:** Credential theft, content tampering.
+
 **Mitigations:**
 - Enforce HTTPS (reverse proxy / ingress). HSTS headers.
 - Strong TLS configuration; no weak cipher suites.
@@ -248,7 +266,9 @@ This service shortens arbitrary user‑supplied URLs; that surface area invites 
 
 ### 17. Redis / DB Credential Exposure
 **Description:** Exposed service ports or overly privileged accounts.
+
 **Impact:** Unauthorized data access, cache poisoning.
+
 **Mitigations:**
 - Private network segmentation; firewall rules.
 - Least privilege users (avoid superuser for app).
@@ -259,7 +279,9 @@ This service shortens arbitrary user‑supplied URLs; that surface area invites 
 
 ### 18. Sensitive Data in Logs
 **Description:** Logging full URLs with embedded tokens / secrets.
+
 **Impact:** Credential leakage through log aggregation.
+
 **Mitigations:**
 - Redact query parameters with sensitive names (token,key,auth).
 - Configurable log level; minimize in production.
@@ -269,7 +291,9 @@ This service shortens arbitrary user‑supplied URLs; that surface area invites 
 
 ### 19. Oversized or Malformed URLs
 **Description:** Extremely long or malformed inputs stress validation code.
+
 **Impact:** CPU overhead, potential parser edge case bugs.
+
 **Mitigations:**
 - Enforce max length (e.g. 2048 chars).
 - Early reject invalid UTF‑8 or control characters.
@@ -280,7 +304,9 @@ This service shortens arbitrary user‑supplied URLs; that surface area invites 
 
 ### 20. Unicode / Punycode Homoglyph Domains
 **Description:** Domains visually mimic trusted sites using Unicode.
+
 **Impact:** Phishing success likelihood increases.
+
 **Mitigations:**
 - Normalize & optionally flag punycode domains.
 - Maintain optional homoglyph blacklist.
@@ -291,7 +317,9 @@ This service shortens arbitrary user‑supplied URLs; that surface area invites 
 
 ### 21. Timing Discrepancies (Existence Oracle)
 **Description:** Different response times for existing vs non‑existing slugs.
+
 **Impact:** Enumeration accelerated by timing analysis.
+
 **Mitigations:**
 - Uniform execution path for misses (constant-ish time).
 - Cache negative lookups if necessary (with short TTL).
